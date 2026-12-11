@@ -83,3 +83,47 @@ Executed in `civicline_analysis.ipynb` (`pandas 3.0.2`, Python `3.11.9`).
 - **Total rows:** `229,172`
 - **Distinct `Unique Key` values:** `229,172`
 - **Duplicate `Unique Key` count:** **0** (`Unique Key` is strictly unique).
+
+---
+
+### Section 2 – Data Quality Assessment
+Executed in `civicline_analysis.ipynb` (identifying and quantifying quirks without deleting records).
+
+#### 2.1 Overall Reliability Verdict
+The dataset is **structurally reliable and internally consistent** for analysis:
+- **0** duplicate `Unique Key`s or exact full-row duplicates.
+- **0** unparseable dates, negative durations, `Closed Date < Created Date`, or snapshot-date violations.
+- **0** mismatches between `Status == 'Closed'` and presence of `Closed Date` / `Resolution Hours` (and `0` non-closed rows with resolution fields).
+- **0** invalid/out-of-NYC coordinates (when present) and **0** `Sample Weight` inconsistencies (`NYPD = 4` for all 39,328 rows; `1` for all 189,844 non-NYPD rows).
+- **0** whitespace or capitalization collisions in category strings.
+
+#### 2.2 Missing Values (Count & %)
+| Column | Missing Count | Missing (%) |
+| :--- | ---: | ---: |
+| `Closed Date` | 28,863 | 12.59% |
+| `Resolution Hours` | 28,863 | 12.59% |
+| `Location Type` | 25,930 | 11.31% |
+| `Resolution Summary` | 9,679 | 4.22% |
+| `Latitude` | 4,735 | 2.07% |
+| `Longitude` | 4,735 | 2.07% |
+| `Descriptor` | 4,527 | 1.98% |
+| `Zip Code` | 2,707 | 1.18% |
+| All other 9 columns | 0 | 0.00% |
+
+#### 2.3 Suspicious & Notable Records
+- **Near-exact duplicates (identical except `Unique Key`):** **3,093 rows (1.35%)**
+- **Zero `Resolution Hours` (`== 0.00`):** **1,707 rows (0.74%)** — concentrated in `DOB` (749), `DOT` (650), `HPD` (155), `DEP` (153)
+- **High `Resolution Hours` (`> 720 hrs` / 30 days):** **5,851 rows (2.55%)**; **`> 1,000 hrs`:** **1,428 rows (0.62%)**; max = **1,470.59 hrs** (median = **44.43 hrs**, IQR = **4.82–163.61 hrs**)
+- **Non-NYC Zip Codes (`< 10001` or `> 11697`):** **46 rows (0.02%)**
+- **Missing `Resolution Summary`:** **9,679 rows (4.22%)** — highest in `In Progress` status (**42.69%**) and agencies `EDC` (**100.00%**), `OOS` (**55.91%**), `DPR` (**26.46%**), `DOHMH` (**14.10%**), `DSNY` (**12.39%**)
+- **Unspecified / Unknown labels:** `Channel = Unknown/Other` (**23,893**, 10.43%), `Community Board = Unspecified*` (**4,019**, 1.75%), `Borough = Unspecified` (**398**, 0.17%), `Status = Unspecified` (**21**, 0.01%)
+- **Overlapping category labels:** e.g., `Location Type` (`Residential Building` 82,161 vs `Residential Building/House` 10,841 vs `Residential` 1,346; `3+ Family Apt. Building` vs `3+ Family Apartment Building`; `Street/Sidewalk` vs `Street` vs `Sidewalk`) and `Complaint Type` (`Noise` vs `Noise - Residential`, etc.).
+
+#### 2.4 Potential Cleaning Decisions (to decide before Slide 2 analysis)
+1. **Do not drop** open/non-closed rows (`28,863` missing `Closed Date`/`Resolution Hours`) — keep for volume and closure-rate metrics, filter to `Status == 'Closed'` only for speed metrics.
+2. **Keep** `0.00`-hour closures in headline closure rates, and report both **with and without** zero-hour records (or use **median/IQR**) when comparing agency speed (`DOB`/`DOT`).
+3. **Retain** near-exact duplicates (`3,093`) in volume metrics unless verified as system duplicates (or test sensitivity).
+4. **Standardize/group** overlapping `Location Type` and `Complaint Type` labels only when cross-agency comparisons require unified buckets, documenting the mapping.
+5. **Convert** `Zip Code` to zero-padded 5-character string (fixing `float64` `.0`), and keep `Unspecified`/`Unknown` as explicit categories rather than imputing.
+6. **Always apply `Sample Weight`** (`4` for NYPD, `1` for others) for total/share volume estimates, and leave unweighted for within-NYPD speed/closure rates.
+
