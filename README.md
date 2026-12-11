@@ -260,6 +260,36 @@ Executed in `civicline_analysis.ipynb` (October 2026 only — no seasonal claims
   - Daytime peaks at **09:00–13:00** (max **10:00** at 21,613 wt / 6.23%) alongside a **21:00–22:00 evening peak** (17,817 at 22:00).
   - **Morning (`06–11`):** `Illegal Parking` (19.0%, peak 08:00), `Heat/Hot Water` (10.0%, peak 08:00). **Afternoon (`12–17`):** `Illegal Parking` (15.1%), `Unsanitary Condition` (5.5%, peak 11:00) — slowest period overall (**19.75h** median, **89.19%** closed). **Evening (`18–23`) & Late Night (`00–05`):** `Noise - Residential` (peaks **22:00**) and `Noise - Street/Sidewalk` dominate (**2.54h–3.00h** median, **93.31%–94.95%** closed).
 
+---
+
+### Section 7 – Independent Insight Discovery
+Executed in `civicline_analysis.ipynb` (strictly weighted, closed-only resolution stats, mix-adjusted comparisons).
+
+1. **The "Closure Illusion" (Resolution Summary Analysis):**
+   - Out of **318,287** weighted closed requests, **36.73% (116,922)** ended with **no violation/condition observed** (`NYPD`: 67.45%, `DSNY`: 26.30%, `DEP`: 22.01%), **3.40% (10,830)** with **no access gained** (`HPD`: 15.58%, plus 10,176 HPD `"unable to complete"` and 5,488 NYPD `"unable to gain entry"`), **3.03% (9,658)** as **duplicates** (`DEP`: 22.36%, `HPD`: 7.94%), and **0.11% (349)** marked `Closed` while summaries state conditions remain open.
+   - `NYPD` observed a criminal violation in only **20,504** weighted requests (**6.44%** of all citywide closed requests / **13.03%** of NYPD closures).
+
+2. **Volume vs. Effort & Backlog Decoupling:**
+   - `NYPD` handles **45.31%** of volume yet only **1.69%** of total weighted resolution-hours (`438k` hrs) and **0.03%** of backlog (`8` open).
+   - `HPD` handles **23.12%** of volume yet absorbs **50.60%** of total resolution-hours (`13.14M` hrs) and **37.39%** of backlog (`10,794` open).
+   - `DPR`, `DOB`, `DOHMH`, and `TLC` represent only **9.02%** of volume yet hold **46.85%** of citywide backlog (`13,526 / 28,869`).
+
+3. **Aging Trap in Parks & Regulatory Backlogs:**
+   - Although `HPD` has the largest backlog, it is relatively fresher (`43.46d` median age, `24.83% > 50d`). `DPR` (`5,003` open, **49.33d** median, **47.07% > 50d**), `EDC` (`526` open, **48.34d**, **43.73% > 50d**), and `TLC` (`2,784` open, **46.44d**, **38.15% > 50d**) accumulate the oldest stalled queues (led by `Overgrown Tree/Branches` at `50.29d` and `Dead/Dying Tree` at `50.26d`).
+
+4. **Two Distinct Geographic Regimes + 3 "Super-Burden" Boards:**
+   - Across the 59 valid Community Boards, street/infrastructure workloads (`DOT`, `DSNY`, `DPR`, `DEP`) strongly co-occur (`Spearman r = 0.47 to 0.80`), while `HPD` correlates **negatively** with `DOT` (`r = -0.51`), `DPR` (`r = -0.34`), and `DSNY` (`r = -0.28`).
+   - Three boards—**`01 Brooklyn`, `01 Queens`, and `12 Queens`**—sit in the **top quartile for 5 of 6 major agencies simultaneously**.
+
+5. **Batch Timestamping & Workflow Status Silos:**
+   - `DOB` closes **88.88%** of closed requests at exact **`00:00:00` midnight** (`11.13%` / 749 rows at `0.00` hrs); `DEP` closes **91.75%** and `DOT` closes **50.14%** on exact `:00` seconds (DOT has 650 zero-hour closures).
+   - Agencies use mutually exclusive open statuses: `HPD` (`13.45%`) uses only `Open`; `DPR` (`48.46%`), `DOHMH` (`36.20%`), `TLC` (`79.61%`), and `EDC` (`100%`) use only `In Progress`; `DOB` splits `Open`/`Assigned`; `DOT` uses `Assigned`/`Pending`.
+
+6. **Channel Lock-In & Mix-Adjusted Channel Parity:**
+   - `Street Light Condition`, `Building/Use`, `General Construction/Plumbing`, and `Traffic Signal Condition` are **100% `Channel = Unknown`** (`Graffiti` 93.9%); `Derelict Vehicles` is **100% `Phone`**; `Panhandling` is **94.6% `Mobile`**.
+   - Within the *same* complaint type (`Illegal Parking`, `Noise - Residential`, `Unsanitary Condition`, `Heat/Hot Water`), resolution speed and closure rates across `Online`, `Mobile`, and `Phone` are virtually identical—proving aggregate channel speed differences are **driven by complaint routing, not channel prioritization**.
+
+
 
 
 
