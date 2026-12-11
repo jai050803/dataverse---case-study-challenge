@@ -193,5 +193,46 @@ Executed in `civicline_analysis.ipynb` across Borough, Community Board, and ZIP 
   - Volume vs. Weighted Median Hours (Spearman `r`): Borough `-0.800`, Community Board `-0.087`, ZIP `+0.089`.
 - Disparities reflect **complaint/agency mix** and **localized bottlenecks** (e.g., `01 Queens`, `10 Manhattan`, Staten Island, JFK/`11430`) rather than raw request load alone.
 
+---
+
+### Section 5 – Complaint and Agency Analysis
+Executed in `civicline_analysis.ipynb` across Complaint Types, Descriptors, Agencies, and three interaction matrices (`Agency × Complaint Type`, `Agency × Borough`, `Complaint Type × Borough`).
+
+#### 5.1 Complaint Type Findings (170 types; 83 with Raw >= 200)
+- **Top 5 by Weighted Volume:** `Illegal Parking` (59,448 / 17.12%), `Noise - Residential` (35,004 / 10.08%), `Heat/Hot Water` (26,445 / 7.62%), `Blocked Driveway` (17,588 / 5.07%), `Noise - Street/Sidewalk` (16,924 / 4.88%) — together **44.77%** of citywide volume.
+- **High-Volume (`>= 1,000` wt) + Low-Closure (`< 85%`) Backlog Drivers:**
+  - `Unsanitary Condition` (`HPD`, 14,343 vol, 85.27%, 2,113 open, 214.55h median) and `Heat/Hot Water` (`HPD`, 26,445 vol, 89.73%, 2,717 open) lead raw open counts among top complaints.
+  - Sub-85% high-volume bottlenecks: `For Hire Vehicle Complaint` (1,765 vol, **1.19%** closed, 1,744 open), `Overgrown Tree/Branches` (2,007 vol, **27.55%**, 1,454 open), `General` (`HPD`, 4,894 vol, **72.31%**, 1,355 open), `Street Light Condition` (`DOT`, 4,932 vol, **74.17%**, 1,274 open), `Building/Use` (`DOB`, 1,813 vol, **30.83%**, 1,254 open), `Food Establishment` (`DOHMH`, 1,355 vol, **14.69%**, 1,156 open, **1,053.49h** median), `Root/Sewer/Sidewalk Condition` (`DPR`, 1,042 vol, **2.11%**, 1,020 open, 667.65h median).
+- **Descriptor-level Splits:**
+  - `Heat/Hot Water`: `Entire Building` (18,762 vol, **86.34%** closed, **2,562 open** = 94.3% of Heat backlog) vs `Apartment Only` (7,683 vol, **97.98%** closed, 155 open).
+  - `Unsanitary Condition`: `Garbage/Recycling Storage` (**73.43%**), `Pests` (**82.36%**, 248.38h) vs `Mold` (**96.84%**).
+
+#### 5.2 Agency Performance & Backlog Concentration
+| Agency | Wt Vol | Wt Share | Wt Closure | Backlog Wt | Backlog Share | Wt Median Hrs | Wt P90 Hrs |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `NYPD` | 157,312 | 45.31% | 99.99% | 8 | 0.03% | 1.34 | 6.64 |
+| `HPD` | 80,279 | 23.12% | 86.55% | 10,794 | 37.39% | 106.00 | 477.31 |
+| `DSNY` | 27,354 | 7.88% | 98.52% | 405 | 1.40% | 43.46 | 143.13 |
+| `DOT` | 22,071 | 6.36% | 89.95% | 2,219 | 7.69% | 84.39 | 351.15 |
+| `DEP` | 17,626 | 5.08% | 94.96% | 889 | 3.08% | 39.06 | 251.97 |
+| `DPR` | 10,323 | 2.97% | 51.54% | 5,003 | 17.33% | 208.84 | 794.82 |
+| `DOB` | 9,621 | 2.77% | 69.94% | 2,892 | 10.02% | 79.63 | 733.45 |
+| `DHS` | 8,101 | 2.33% | 99.98% | 2 | 0.01% | 4.54 | 23.98 |
+| `DOHMH` | 7,864 | 2.27% | 63.80% | 2,847 | 9.86% | 165.94 | 823.17 |
+| `TLC` | 3,497 | 1.01% | 20.39% | 2,784 | 9.64% | 73.73 | 477.55 |
+| `DCWP` | 2,081 | 0.60% | 88.80% | 233 | 0.81% | 464.74 | 806.46 |
+| `EDC` | 526 | 0.15% | 0.00% | 526 | 1.82% | — | — |
+| `OOS` | 474 | 0.14% | 44.09% | 265 | 0.92% | 259.14 | 1,082.16 |
+| `OTI` | 27 | 0.01% | 92.59% | 2 | 0.01% | 450.85 | 755.82 |
+
+- **Top 4 Backlog Agencies (`HPD`, `DPR`, `DOB`, `DOHMH`)** hold **74.60%** of all citywide open requests (`21,536 / 28,869`); adding `TLC` and `DOT` covers **91.93%**.
+- **Comparable Noise Category:** `NYPD` closes 6 noise types at **99.99%+** in **0.94–1.22h**; `DEP` closes `Noise` at **98.41%** in **72.90h**; `EDC` closes `Noise - Helicopter` at **0.00%**.
+
+#### 5.3 Hidden Problems Uncovered by Interactions
+- **`Agency × Complaint Type`:** `DOT` looks strong at **89.95%**, yet `Street Light Condition` drops to **74.17%** (**-15.78 pp**, 239.62h, 57.4% of DOT's backlog). Similarly `DOHMH`'s `Food Establishment` (**14.69%**, -49.11 pp), `DOB`'s `Building/Use` (**30.83%**, -39.11 pp), and `DPR`'s `Root/Sewer/Sidewalk Condition` (**2.11%**, -49.43 pp).
+- **`Agency × Borough`:** `DOT` drops to **68.28%** closure in Staten Island (vs 89.85%–93.35% elsewhere); `DPR` drops to **33.05%** closure in Queens and slows to **315.43h** median in Brooklyn; `DOB` slows to **302.67h** median and **57.46%** closure in Staten Island.
+- **`Complaint Type × Borough`:** Despite **Bronx** having the highest aggregate closure rate (**94.23%**), `Heat/Hot Water` in **Bronx** has the **worst** closure rate (**82.87%** vs 91.09%–98.81% elsewhere). Conversely, `Unsanitary Condition` (**76.10%**) and `Plumbing` (**80.13%**) underperform in **Manhattan**, and `Street Condition` underperforms in **Brooklyn** (**89.86%** closure, **74.15h** median vs 20–41h elsewhere).
+
+
 
 
