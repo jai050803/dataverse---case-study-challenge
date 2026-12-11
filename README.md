@@ -233,6 +233,34 @@ Executed in `civicline_analysis.ipynb` across Complaint Types, Descriptors, Agen
 - **`Agency × Borough`:** `DOT` drops to **68.28%** closure in Staten Island (vs 89.85%–93.35% elsewhere); `DPR` drops to **33.05%** closure in Queens and slows to **315.43h** median in Brooklyn; `DOB` slows to **302.67h** median and **57.46%** closure in Staten Island.
 - **`Complaint Type × Borough`:** Despite **Bronx** having the highest aggregate closure rate (**94.23%**), `Heat/Hot Water` in **Bronx** has the **worst** closure rate (**82.87%** vs 91.09%–98.81% elsewhere). Conversely, `Unsanitary Condition` (**76.10%**) and `Plumbing` (**80.13%**) underperform in **Manhattan**, and `Street Condition` underperforms in **Brooklyn** (**89.86%** closure, **74.15h** median vs 20–41h elsewhere).
 
+---
+
+### Section 6 – Reporting Channel and Time Analysis
+Executed in `civicline_analysis.ipynb` (October 2026 only — no seasonal claims).
+
+#### 6.1 Reporting Channel Comparison
+| Channel | Raw Vol | Wt Vol | Wt Share | Wt Closure | Backlog Wt | Wt Median Hrs | Wt P90 Hrs | Top Drivers |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `Online` | 127,748 | 194,564 | 56.05% | 92.08% | 15,416 | 6.46 | 283.42 | `Illegal Parking` (15.1%), `Noise - Residential` (12.1%) |
+| `Mobile` | 27,204 | 66,282 | 19.09% | 96.97% | 2,010 | 2.06 | 42.50 | `Illegal Parking` (39.2%), `Noise - Street/Sidewalk` (10.5%) |
+| `Phone` | 50,327 | 62,393 | 17.97% | 89.34% | 6,652 | 28.55 | 338.19 | `Heat/Hot Water` (12.0%), `Noise - Residential` (7.5%) |
+| `Unknown` | 23,856 | 23,880 | 6.88% | 79.94% | 4,791 | 57.37 | 533.23 | `Street Light` (20.7%), `Gen. Constr./Plumbing` (15.7%) |
+| `Other` | 37 | 37 | 0.01% | 100.00% | 0 | 949.34 | 1,277.66 | Housing (`Water Leak` 21.6%, `Plumbing` 16.2%) |
+
+- **Status & Channel Linkage:** `Unknown` accounts for virtually all `Assigned` (6.19% of `Unknown`) and `Pending` (0.50%) statuses and carries a 13.13% `Open` rate—reflecting automated/agency/infrastructure intake (DOT/DOB) rather than resident self-reporting.
+- **Borough-wise Channel Adoption (Row %):**
+  - **Manhattan** leads `Online` (**60.03%**; lowest `Phone` at **14.78%**).
+  - **Bronx** has the highest `Phone` reliance (**23.29%** vs 14.78% Manhattan).
+  - **Staten Island** has the lowest `Mobile` adoption (**10.62%** vs 20.44% Brooklyn / 20.55% Queens) and highest `Unknown` share among named boroughs (**12.67%**).
+
+#### 6.2 Time Patterns (October 2026)
+- **Day of Month:** Daily weighted volume averaged **11,199** (min **7,817** on Oct 11; max **13,124** on Oct 19). Closure rates fell from **92%–95%** in early October (Oct 1–10) to **88.65%–90.27%** during Oct 19–30 (late-month surge + shorter runway to Dec 3).
+- **Day of Week:** Volume peaked **Friday (57,267 / 16.50%)** and **Thursday (56,316 / 16.22%)**; lowest **Sunday (38,618 / 11.12%)**. Aggregate weekend requests closed faster (**3.51h** Sat / **4.76h** Sun vs **8.94h–10.25h** Mon–Wed) due to NYPD weekend noise/parking mix, while within agencies **`DSNY` (+73%: 33.21h → 57.40h)** and **`DEP` (+165%: 25.94h → 68.62h)** slowed down on weekends.
+- **Hour of Day & Complaint Shifts:**
+  - Daytime peaks at **09:00–13:00** (max **10:00** at 21,613 wt / 6.23%) alongside a **21:00–22:00 evening peak** (17,817 at 22:00).
+  - **Morning (`06–11`):** `Illegal Parking` (19.0%, peak 08:00), `Heat/Hot Water` (10.0%, peak 08:00). **Afternoon (`12–17`):** `Illegal Parking` (15.1%), `Unsanitary Condition` (5.5%, peak 11:00) — slowest period overall (**19.75h** median, **89.19%** closed). **Evening (`18–23`) & Late Night (`00–05`):** `Noise - Residential` (peaks **22:00**) and `Noise - Street/Sidewalk` dominate (**2.54h–3.00h** median, **93.31%–94.95%** closed).
+
+
 
 
 
