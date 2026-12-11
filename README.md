@@ -289,6 +289,38 @@ Executed in `civicline_analysis.ipynb` (strictly weighted, closed-only resolutio
    - `Street Light Condition`, `Building/Use`, `General Construction/Plumbing`, and `Traffic Signal Condition` are **100% `Channel = Unknown`** (`Graffiti` 93.9%); `Derelict Vehicles` is **100% `Phone`**; `Panhandling` is **94.6% `Mobile`**.
    - Within the *same* complaint type (`Illegal Parking`, `Noise - Residential`, `Unsanitary Condition`, `Heat/Hot Water`), resolution speed and closure rates across `Online`, `Mobile`, and `Phone` are virtually identical—proving aggregate channel speed differences are **driven by complaint routing, not channel prioritization**.
 
+---
+
+### Section 8 – Phase 2: Insight Validation & Prioritization
+Executed in `civicline_analysis.ipynb` to validate findings against snapshot bias, complaint mix, text-classification accuracy, and timestamp batching.
+
+#### 8.1 Task 1 – Backlog Prioritization Matrix
+- **6 Tier 1 Critical Agencies** hold **91.93%** (`26,539 / 28,869`) of all citywide backlog:
+  - `HPD` (10,794 / 37.39% share / 86.55% closed / 43.46d median age)
+  - `DPR` (5,003 / 17.33% share / 51.54% closed / **49.33d** median age, **47.07% > 50d**)
+  - `DOB` (2,892 / 10.02% / 69.94% / 44.56d)
+  - `DOHMH` (2,847 / 9.86% / 63.80% / 45.60d)
+  - `TLC` (2,784 / 9.64% / **20.39%** / 46.44d, 38.15% > 50d)
+  - `DOT` (2,219 / 7.69% / 89.95% / 44.20d)
+- **Top 15 `Agency × Complaint Type` bottlenecks** (`Wt Vol >= 500 & Backlog >= 200`) account for **67.12%** of total citywide backlog (all 31 qualifying pairs = **89.48%**).
+
+#### 8.2 Task 2 – Validated Resolution Summary & Timestamp Audit
+- **Validated Closed Outcome Buckets (`318,287` weighted closed requests):**
+  - `No Violation / Condition Not Observed`: **47.04%** (`149,732` — `NYPD` **81.29%**, `DOB` **47.72%**, `DEP` **34.56%**, `DHS` **34.23%**, `DSNY` **26.30%**)
+  - `Documented Inspection / Action / Resolution`: **33.28%** (`105,918` — `NYPD` **13.37%**, Non-NYPD **52.73%**)
+  - `No Access / Unable to Complete`: **8.56%** (`27,259` — `HPD` **30.23%**, `DOB` **11.09%**, `NYPD` **3.49%**)
+  - `Administrative / Generic / Redirect`: **6.47%** (`20,604` — `DHS` **49.35%**, `DOT` **42.62%**, `DOB` **16.18%**)
+  - `Duplicate / Prior Complaint`: **3.53%** (`11,242` — `DEP` **23.60%**, `DOHMH` **22.88%**, `HPD` **7.94%**)
+  - `Missing Summary`: **1.00%** (`3,183` — `DSNY` **11.54%**)
+  - `Contradictory (Says Still Open)`: **0.11%** (`349` — `HPD` **0.50%**)
+- **Timestamp Batching Audit:** `Created Date` is `0.00%` midnight (`0.02%` DOT), whereas `DOB` closes **88.88%** at exact `00:00:00` midnight (`11.13%` at `0.00` hrs), `DEP` closes **91.75%** on `:00` seconds, and `DOT` closes **50.14%** on `:00` seconds — confirming administrative batch-logging rather than real-time completion timestamps.
+
+#### 8.3 Task 3 – NYPD/Non-NYPD Split, Fixed-Maturity Cohorts & Mix-Adjusted Validation
+- **NYPD vs. Non-NYPD Speed Split:** Citywide weighted median (`6.24h`) masks a bimodal split: **`NYPD`** (`45.31%` vol, `99.99%` closed) has a **`1.34h`** median (`6.64h` P90), while **`Non-NYPD`** (`54.69%` vol, `84.80%` closed) has a **`71.68h` (~3.0 days)** median (`207.87h` P75, `448.11h` P90).
+- **Snapshot Bias Eliminated (7d / 14d / 30d Fixed Maturity):** Comparing `Oct 1–7` vs `Oct 22–31`, 7-day (`77.38%` vs `78.43%`), 14-day (`85.39%` vs `85.11%`), and 30-day (`90.81%` vs `89.52%`) closure rates are virtually flat—confirming late-October snapshot lag (`93.44%` vs `90.33%`) was an observation-window artifact. Meanwhile `DCWP` closes only `46.71%` by Day 30 vs `88.80%` by Dec 3 (`464.74h` median).
+- **Bronx `Heat/Hot Water` Holds Under Both Maturity & Descriptor Controls:** Bronx lags every borough at 14-day/30-day maturity (`82.87%` vs `91.09%–98.81%`) AND within both `Entire Building` (**77.92%** vs 88.35%–96.67%) and `Apartment Only` (**94.57%** vs 99.11%–100.00%).
+
+
 
 
 
