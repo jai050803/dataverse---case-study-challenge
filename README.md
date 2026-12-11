@@ -127,3 +127,36 @@ The dataset is **structurally reliable and internally consistent** for analysis:
 5. **Convert** `Zip Code` to zero-padded 5-character string (fixing `float64` `.0`), and keep `Unspecified`/`Unknown` as explicit categories rather than imputing.
 6. **Always apply `Sample Weight`** (`4` for NYPD, `1` for others) for total/share volume estimates, and leave unweighted for within-NYPD speed/closure rates.
 
+---
+
+### Section 3 – Overall Operational Performance
+Executed in `civicline_analysis.ipynb` (establishing the baseline across volume, closure rate, resolution speed, and backlog age).
+
+#### 3.1 Request Volume & Status Distribution
+| Status | Raw Count | Raw Share (%) | Weighted Count | Weighted Share (%) |
+| :--- | ---: | ---: | ---: | ---: |
+| `Closed` | 200,309 | 87.41% | 318,287 | 91.68% |
+| `Open` | 13,929 | 6.08% | 13,929 | 4.01% |
+| `In Progress` | 13,315 | 5.81% | 13,315 | 3.84% |
+| `Assigned` | 1,479 | 0.65% | 1,479 | 0.43% |
+| `Pending` | 119 | 0.05% | 119 | 0.03% |
+| `Unspecified` | 21 | 0.01% | 27 | 0.01% |
+| **Total** | **229,172** | **100.00%** | **347,156** | **100.00%** |
+
+#### 3.2 Closure Rate vs. Resolution Speed (Closed Requests)
+- **Overall Closure Rate:** **91.68% weighted** (`318,287 / 347,156`) vs **87.41% raw** (`200,309 / 229,172`).
+- **Resolution Time (`Resolution Hours`, Closed only):**
+  | Metric | Unweighted (Hours) | Weighted (Hours) |
+  | :--- | ---: | ---: |
+  | Mean | 128.02 | 81.60 |
+  | Median (P50) | 44.43 | 6.24 |
+  | P75 | 163.61 | 72.97 |
+  | P90 | 389.36 | 258.33 |
+- *Key insight:* NYPD's 4× sample weight shifts citywide weighted median resolution from **44.43 hrs** down to **6.24 hrs** and lifts closure rate by **+4.27 pp** (only 2 raw NYPD rows are non-closed).
+
+#### 3.3 Outstanding Requests & Backlog Age (as of `2026-12-03 00:00:00`)
+- **Total Outstanding:** **28,863 raw** / **28,869 weighted** (`8.32%` weighted), led by `Open` (**48.25%**) and `In Progress` (**46.12%**).
+- **Overall Backlog Age:** Min **32.01 days**, Mean **45.80 days**, Median **44.58 days**, P75 **53.26 days** (`53.27` weighted), P90 **58.43 days**, Max **63.00 days**.
+- **By Status (Median Age):** `Unspecified` (**54.02d**, n=21), `Assigned` (**48.35d**, n=1,479), `In Progress` (**47.21d**, n=13,315), `Open` (**43.39d**, n=13,929), `Pending` (**42.27d**, n=119).
+
+
