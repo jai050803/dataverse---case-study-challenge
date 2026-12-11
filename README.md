@@ -159,4 +159,39 @@ Executed in `civicline_analysis.ipynb` (establishing the baseline across volume,
 - **Overall Backlog Age:** Min **32.01 days**, Mean **45.80 days**, Median **44.58 days**, P75 **53.26 days** (`53.27` weighted), P90 **58.43 days**, Max **63.00 days**.
 - **By Status (Median Age):** `Unspecified` (**54.02d**, n=21), `Assigned` (**48.35d**, n=1,479), `In Progress` (**47.21d**, n=13,315), `Open` (**43.39d**, n=13,929), `Pending` (**42.27d**, n=119).
 
+---
+
+### Section 4 – Geographic Analysis
+Executed in `civicline_analysis.ipynb` across Borough, Community Board, and ZIP Code levels.
+
+#### 4.1 Borough Comparison
+| Borough | Raw Vol | Weighted Vol | Wt Share | Wt Closure Rate | Outstanding Wt | Wt Median Hrs | Unwt Median Hrs |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Brooklyn` | 72,794 | 114,230 | 32.90% | 92.00% | 9,136 (8.00%) | 5.76 | 48.08 |
+| `Queens` | 48,450 | 80,382 | 23.15% | 90.88% | 7,328 (9.12%) | 4.02 | 29.31 |
+| `Manhattan` | 53,649 | 74,886 | 21.57% | 90.59% | 7,049 (9.41%) | 6.92 | 39.18 |
+| `Bronx` | 45,016 | 64,855 | 18.68% | 94.23% | 3,743 (5.77%) | 14.41 | 58.59 |
+| `Staten Island` | 8,865 | 12,405 | 3.57% | 88.32% | 1,449 (11.68%) | 10.08 | 35.16 |
+| `Unspecified` | 398 | 398 | 0.11% | 58.79% | 164 (41.21%) | 45.35 | 45.88 |
+
+#### 4.2 Community Board Highlights (59 valid boards: non-Unspecified & Raw >= 500)
+- **Top 5 by Weighted Volume:** `01 Brooklyn` (10,585), `12 Manhattan` (9,970), `01 Queens` (9,795), `03 Manhattan` (8,857), `05 Brooklyn` (8,771).
+- **Bottom 5 by Closure Rate (59 valid boards):** `02 Staten Island` (86.68%), `06 Manhattan` (86.82%), `01 Queens` (86.82%), `03 Staten Island` (86.92%), `11 Queens` (87.27%).
+- **Highest Backlog (Weighted Outstanding):** `01 Queens` (1,291), `12 Manhattan` (969), `03 Brooklyn` (753), `10 Manhattan` (721), `01 Brooklyn` (679).
+- **High Volume + Slow Resolution (`>= P75` on both: Vol >= 7,014 & Wt Median >= 13.78 hrs):** `14 Brooklyn` (7,826 / 15.68h), `10 Manhattan` (7,440 / 29.04h), `17 Brooklyn` (7,418 / 22.51h), `04 Bronx` (7,222 / 21.46h), `05 Bronx` (7,093 / 23.48h).
+- **Special/Excluded Airport Clusters:** `83 Queens` (JFK: 450 requests, **19.11% closed**, 86.06h median) and `80 Queens` (LaGuardia: 157 requests, **29.94% closed**, 94.38h median).
+
+#### 4.3 ZIP Code Highlights (245 unique ZIPs; 163 active with Raw >= 300)
+- **Concentration:** Top 10 ZIPs = **13.49%**, Top 20 = **24.36%**, Top 50 = **51.09%** of weighted volume. Top 3 ZIPs: `11226` (6,637), `10002` (4,881), `10457` (4,813).
+- **Lowest Closure (Active ZIPs):** `11430` (JFK, **22.22%**, 62% Taxi Complaint), `11103` (Astoria, **75.77%**, 754 open), `11426` (**78.79%**), `11369` (**82.76%**), `10016` (**84.60%**).
+- **Slowest Active ZIPs (Wt Median Hrs):** `10037` (91.11h), `11430` (71.32h), `10039` (51.36h), `11213` (41.53h), `11212` (37.36h) — residential slow ZIPs are led by `Heat/Hot Water`, whereas fastest ZIPs (`10004` 0.72h, `10002` 0.79h, `10007` 0.80h) are led by `Vendor Enforcement` / `Traffic`.
+- **Unusual Clusters:** `10000` (44 wt) + 17 single-row non-NYC ZIPs (all `Borough = Unspecified`, mostly 731–848h).
+
+#### 4.4 Volume vs. Service Outcomes
+- **High-volume areas do NOT consistently perform worse:**
+  - Volume vs. Closure Rate (Spearman `r`): Borough `+0.400`, Community Board `+0.122`, ZIP `+0.319`.
+  - Volume vs. Weighted Median Hours (Spearman `r`): Borough `-0.800`, Community Board `-0.087`, ZIP `+0.089`.
+- Disparities reflect **complaint/agency mix** and **localized bottlenecks** (e.g., `01 Queens`, `10 Manhattan`, Staten Island, JFK/`11430`) rather than raw request load alone.
+
+
 
